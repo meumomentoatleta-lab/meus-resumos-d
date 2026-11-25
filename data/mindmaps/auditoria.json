@@ -14,6 +14,14 @@
       "subject": "Auditoria",
       "path": "mindmaps/auditoria/efd-nfe.html",
       "available": true
+    },
+      {
+      "id": "Omissao de receita",
+      "concurso": "SEFAZ-AL",
+      "title": "Omissão de Receita",
+      "subject": "Auditoria",
+      "path": "mindmaps/auditoria/omissao-receita.html",
+      "available": true
     }
   ]
 }

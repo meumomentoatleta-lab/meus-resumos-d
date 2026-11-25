@@ -12,6 +12,12 @@
       "concurso": "SEFAZ-AL",
       "title": "Resumo — Aula 01: EFD e NF-e",
       "path": "resumos/auditoria/efd-nfe.md"
+    },
+     {
+      "id": "Omissão de Receita",
+      "concurso": "SEFAZ-AL",
+      "title": "Resumo — Aula 02: Omissão de Receita",
+      "path": "resumos/auditoria/omissao-receita.md"
     }
   ]
 }
