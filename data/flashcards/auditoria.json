@@ -410,7 +410,191 @@
       "front": "Qual codificação de caracteres é utilizada obrigatoriamente no projeto da NF-e?",
       "back": "UTF-8.",
       "difficulty": "facil"
-    }
+    },
+
+
+  {
+    "id": "trib-041",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 41,
+    "topic": "Omissão de receitas",
+    "front": "O que caracteriza a omissão de receitas?",
+    "back": "Receitas auferidas pelo contribuinte, mas não registradas ou declaradas ao Fisco.",
+    "difficulty": "facil"
+  },
+  {
+    "id": "trib-042",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 42,
+    "topic": "Divergências de escrituração",
+    "front": "O que são divergências de escrituração?",
+    "back": "Incompatibilidades entre documentos fiscais, registros contábeis, escriturações digitais e declarações apresentadas pelo contribuinte.",
+    "difficulty": "facil"
+  },
+  {
+    "id": "trib-043",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 43,
+    "topic": "Créditos indevidos",
+    "front": "O que caracteriza a apropriação de créditos tributários indevidos?",
+    "back": "A apropriação de créditos tributários sem respaldo legal ou documental, reduzindo indevidamente o tributo devido.",
+    "difficulty": "facil"
+  },
+  {
+    "id": "trib-044",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 44,
+    "topic": "Ativos ocultos e fictícios",
+    "front": "O que é um ativo oculto?",
+    "back": "Bem ou direito que existe, mas não está registrado na contabilidade.",
+    "difficulty": "facil"
+  },
+  {
+    "id": "trib-045",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 45,
+    "topic": "Ativos ocultos e fictícios",
+    "front": "O que é um ativo fictício?",
+    "back": "Bem ou direito registrado contabilmente, mas que não existe na realidade.",
+    "difficulty": "facil"
+  },
+  {
+    "id": "trib-046",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 46,
+    "topic": "Passivos ocultos e fictícios",
+    "front": "O que é um passivo oculto?",
+    "back": "Obrigação existente, mas não registrada na contabilidade ou registrada por valor inferior ao devido.",
+    "difficulty": "facil"
+  },
+  {
+    "id": "trib-047",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 47,
+    "topic": "Passivos ocultos e fictícios",
+    "front": "O que caracteriza um passivo fictício?",
+    "back": "Manutenção no passivo de obrigações já pagas ou cuja exigibilidade não seja comprovada.",
+    "difficulty": "facil"
+  },
+  {
+    "id": "trib-048",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 48,
+    "topic": "Saldo credor de Caixa",
+    "front": "Qual é a natureza da conta Caixa e quais saldos ela pode apresentar normalmente?",
+    "back": "A conta Caixa possui natureza devedora e pode apresentar saldo devedor ou nulo, nunca credor em condições normais.",
+    "difficulty": "facil"
+  },
+  {
+    "id": "trib-049",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 49,
+    "topic": "Saldo credor de Caixa",
+    "front": "Qual presunção legal decorre da indicação de saldo credor na escrituração da conta Caixa?",
+    "back": "Presunção legal de omissão de receitas, pois indica que as saídas registradas superaram os recursos contabilmente disponíveis.",
+    "difficulty": "medio"
+  },
+  {
+    "id": "trib-050",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 50,
+    "topic": "Presunção de omissão de receitas",
+    "front": "Quais são as três hipóteses clássicas de presunção legal de omissão de receitas destacadas no material?",
+    "back": "1. Saldo credor de Caixa; 2. Falta de escrituração de pagamentos efetuados; 3. Manutenção no passivo de obrigações já pagas ou cuja exigibilidade não seja comprovada.",
+    "difficulty": "medio"
+  },
+  {
+    "id": "trib-051",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 51,
+    "topic": "Suprimentos de Caixa",
+    "front": "Quais elementos devem ser comprovados nos suprimentos de Caixa realizados por sócios ou administradores?",
+    "back": "A origem dos recursos, sua efetiva entrega e a existência de documentação hábil e idônea, com correspondência entre datas e valores.",
+    "difficulty": "medio"
+  },
+  {
+    "id": "trib-052",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 52,
+    "topic": "Levantamento quantitativo",
+    "front": "No levantamento quantitativo por espécie, o que representa a grandeza A?",
+    "back": "Estoque inicial + produtos fabricados + matérias-primas e produtos intermediários utilizados.",
+    "difficulty": "medio"
+  },
+  {
+    "id": "trib-053",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 53,
+    "topic": "Levantamento quantitativo",
+    "front": "No levantamento quantitativo por espécie, o que representa a grandeza B?",
+    "back": "Produtos vendidos escriturados + estoque final.",
+    "difficulty": "medio"
+  },
+  {
+    "id": "trib-054",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 54,
+    "topic": "Levantamento quantitativo",
+    "front": "O que pode indicar o resultado A > B no levantamento quantitativo por espécie?",
+    "back": "Presunção de venda de mercadorias ou produtos sem emissão ou registro de documentos fiscais.",
+    "difficulty": "medio"
+  },
+  {
+    "id": "trib-055",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 55,
+    "topic": "Levantamento quantitativo",
+    "front": "O que pode indicar o resultado A < B no levantamento quantitativo por espécie?",
+    "back": "Presunção de aquisição de insumos ou mercadorias com recursos não escriturados.",
+    "difficulty": "medio"
+  },
+  {
+    "id": "trib-056",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 56,
+    "topic": "Levantamento quantitativo",
+    "front": "Como é calculada a receita omitida em um levantamento quantitativo por espécie?",
+    "back": "Multiplicando a diferença de quantidades pelo respectivo preço médio de venda ou compra, conforme a hipótese identificada.",
+    "difficulty": "dificil"
+  },
+  {
+    "id": "trib-057",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 57,
+    "topic": "Depósitos bancários",
+    "front": "Em que circunstância valores creditados em contas bancárias podem fundamentar presunção de omissão de receitas?",
+    "back": "Quando a pessoa jurídica, regularmente intimada, não comprova a origem dos recursos por documentação hábil e idônea.",
+    "difficulty": "medio"
+  },
+  {
+    "id": "trib-058",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 58,
+    "topic": "Auditoria de estoques",
+    "front": "Quais aspectos devem ser verificados na auditoria de estoques?",
+    "back": "Existência física, propriedade, localização, estoques em poder de terceiros ou em trânsito e eventuais restrições ou garantias.",
+    "difficulty": "medio"
+  },
+  {
+    "id": "trib-059",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 59,
+    "topic": "Auditoria do imobilizado",
+    "front": "Quais são os principais objetivos da auditoria do ativo imobilizado?",
+    "back": "Verificar existência física, propriedade, permanência em uso, despesas capitalizadas indevidamente, depreciação e bens vinculados em garantias.",
+    "difficulty": "medio"
+  },
+  {
+    "id": "trib-060",
+    "concurso": "SEFAZ-AL",
+    "legacyId": 60,
+    "topic": "Auditoria do resultado",
+    "front": "Quais aspectos devem ser examinados na auditoria das contas de resultado?",
+    "back": "Comprovação e correto reconhecimento de receitas, custos e despesas, observando o período de competência, classificação e eventual diferimento de valores.",
+    "difficulty": "medio"
+  }
+
+
   
 
   
