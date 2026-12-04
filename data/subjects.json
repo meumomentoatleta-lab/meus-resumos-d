@@ -98,6 +98,17 @@
       "flashcards": "data/flashcards/ia.json",
       "mindmaps": "data/mindmaps/ia.json",
       "summaries": "data/summaries/ia.json"
+    },
+      {
+      "id": "Legislação Tributária - Alagoas",
+      "name": "Legislação Tributária - Alagoas",
+      "shortName": "LT-AL",
+      "icon": "⚖️",
+      "color": "#be123c",
+      "description": "Legislação tributária específica para o estado de Alagoas.",
+      "flashcards": "data/flashcards/lt-alagoas.json",
+      "mindmaps": "data/mindmaps/lt-alagoas.json",
+      "summaries": "data/summaries/lt-alagoas.json"
     }
    
   ]
