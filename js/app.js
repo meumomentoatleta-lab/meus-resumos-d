@@ -19,6 +19,41 @@ let contestEntries = [];
 const PERFORMANCE_STORAGE_KEY = "meus_estudos_topic_performance";
 let performanceSubjects = [];
 
+function mergePerformanceSubjects(defaultSubjects, savedSubjects) {
+  const mergedSubjects = JSON.parse(JSON.stringify(defaultSubjects));
+
+  savedSubjects.forEach((savedSubject) => {
+    let subject = mergedSubjects.find((entry) => entry.id === savedSubject.id);
+
+    if (!subject) {
+      mergedSubjects.push(JSON.parse(JSON.stringify(savedSubject)));
+      return;
+    }
+
+    subject.name = savedSubject.name || subject.name;
+    (savedSubject.topics || []).forEach((savedTopic) => {
+      let topic = subject.topics.find((entry) => entry.id === savedTopic.id);
+
+      if (!topic) {
+        subject.topics.push(JSON.parse(JSON.stringify(savedTopic)));
+        return;
+      }
+
+      topic.name = savedTopic.name || topic.name;
+      const recordsByDate = new Map(
+        [...(topic.records || []), ...(savedTopic.records || [])].map(
+          (record) => [record.date, record],
+        ),
+      );
+      topic.records = [...recordsByDate.values()].sort((left, right) =>
+        left.date.localeCompare(right.date),
+      );
+    });
+  });
+
+  return mergedSubjects;
+}
+
 async function loadPerformanceData() {
   const response = await fetch("data/study-performance.json");
 
@@ -44,7 +79,10 @@ async function loadPerformanceData() {
         throw new Error("Os registros de desempenho salvos estão inválidos.");
       }
 
-      performanceSubjects = storedSubjects;
+      performanceSubjects = mergePerformanceSubjects(
+        data.subjects,
+        storedSubjects,
+      );
     }
   } catch (error) {
     console.error(error);
@@ -177,7 +215,10 @@ function createPerformanceChart(topic) {
       cx: x,
       cy: y,
       r: 5,
-      class: "performance-point",
+      class:
+        record.percentage < 70
+          ? "performance-point performance-point-below-target"
+          : "performance-point",
     });
     point.appendChild(
       createSvgElement(
@@ -226,21 +267,27 @@ function createPerformanceChart(topic) {
 function renderPerformanceDashboard() {
   const subjectSelect = document.getElementById("performanceSubject");
   const subjectFilter = document.getElementById("performanceSubjectFilter");
+  const topicSubjectSelect = document.getElementById("performanceTopicSubject");
   const topicSelect = document.getElementById("performanceTopic");
   const chartContainer = document.getElementById("performanceTopicCharts");
+  const summaryTableBody = document.getElementById(
+    "performanceSummaryTableBody",
+  );
   const emptyState = document.getElementById("performanceEmptyState");
 
   if (
     !subjectSelect ||
     !subjectFilter ||
+    !topicSubjectSelect ||
     !topicSelect ||
     !chartContainer ||
+    !summaryTableBody ||
     !emptyState
   ) {
     return;
   }
 
-  [subjectSelect, subjectFilter].forEach((select) => {
+  [subjectSelect, subjectFilter, topicSubjectSelect].forEach((select) => {
     const previousValue = select.value;
     select.replaceChildren();
 
@@ -278,10 +325,170 @@ function renderPerformanceDashboard() {
     (subject) => subject.id === subjectFilter.value,
   );
   const topics = visibleSubject?.topics || [];
+  summaryTableBody.replaceChildren(
+    ...topics.map((topic) => {
+      const row = document.createElement("tr");
+      const nameCell = document.createElement("td");
+      const percentageCell = document.createElement("td");
+      const latestRecord = [...topic.records].sort((left, right) =>
+        left.date.localeCompare(right.date),
+      )[topic.records.length - 1];
+
+      nameCell.textContent = topic.name;
+      percentageCell.textContent = latestRecord
+        ? formatPercentage(latestRecord.percentage)
+        : "Sem registro";
+      if (!latestRecord) {
+        percentageCell.className = "relevance-unset";
+      }
+
+      row.append(nameCell, percentageCell);
+      return row;
+    }),
+  );
   chartContainer.replaceChildren(
     ...topics.map((topic) => createPerformanceChart(topic)),
   );
   emptyState.hidden = topics.length > 0;
+}
+
+function setPerformanceStatus(message, isError = false) {
+  const status = document.getElementById("performanceStatus");
+  status.textContent = message;
+  status.classList.toggle("is-error", isError);
+}
+
+function persistPerformanceSubjects(updatedSubjects, successMessage) {
+  try {
+    localStorage.setItem(
+      PERFORMANCE_STORAGE_KEY,
+      JSON.stringify(updatedSubjects),
+    );
+  } catch (error) {
+    console.error(error);
+    setPerformanceStatus(
+      "Não foi possível salvar. Verifique o espaço disponível no navegador.",
+      true,
+    );
+    return false;
+  }
+
+  performanceSubjects = updatedSubjects;
+  setPerformanceStatus(successMessage);
+  return true;
+}
+
+function createPerformanceId(name, usedIds) {
+  const baseId =
+    name
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "novo";
+  let id = baseId;
+  let suffix = 2;
+
+  while (usedIds.has(id)) {
+    id = `${baseId}-${suffix}`;
+    suffix += 1;
+  }
+
+  return id;
+}
+
+function savePerformanceSubject(event) {
+  event.preventDefault();
+
+  const input = document.getElementById("newPerformanceSubjectName");
+  const name = input.value.trim();
+  const normalizedName = name.toLocaleLowerCase("pt-BR");
+
+  if (!name) {
+    setPerformanceStatus("Informe o nome da matéria.", true);
+    return;
+  }
+
+  if (
+    performanceSubjects.some(
+      (subject) => subject.name.toLocaleLowerCase("pt-BR") === normalizedName,
+    )
+  ) {
+    setPerformanceStatus("Essa matéria já está cadastrada.", true);
+    return;
+  }
+
+  const updatedSubjects = JSON.parse(JSON.stringify(performanceSubjects));
+  const newSubject = {
+    id: createPerformanceId(
+      name,
+      new Set(updatedSubjects.map((subject) => subject.id)),
+    ),
+    name,
+    topics: [],
+  };
+  updatedSubjects.push(newSubject);
+
+  if (!persistPerformanceSubjects(updatedSubjects, "Matéria cadastrada.")) {
+    return;
+  }
+
+  input.value = "";
+  renderPerformanceDashboard();
+  document.getElementById("performanceSubject").value = newSubject.id;
+  document.getElementById("performanceSubjectFilter").value = newSubject.id;
+  renderPerformanceDashboard();
+}
+
+function savePerformanceTopic(event) {
+  event.preventDefault();
+
+  const subjectId = document.getElementById("performanceTopicSubject").value;
+  const input = document.getElementById("newPerformanceTopicName");
+  const name = input.value.trim();
+  const normalizedName = name.toLocaleLowerCase("pt-BR");
+
+  if (!name) {
+    setPerformanceStatus("Informe o nome do assunto.", true);
+    return;
+  }
+
+  const updatedSubjects = JSON.parse(JSON.stringify(performanceSubjects));
+  const subject = updatedSubjects.find((entry) => entry.id === subjectId);
+
+  if (!subject) {
+    setPerformanceStatus("Selecione uma matéria válida.", true);
+    return;
+  }
+
+  if (
+    subject.topics.some(
+      (topic) => topic.name.toLocaleLowerCase("pt-BR") === normalizedName,
+    )
+  ) {
+    setPerformanceStatus("Esse assunto já está cadastrado nessa matéria.", true);
+    return;
+  }
+
+  const topic = {
+    id: createPerformanceId(
+      name,
+      new Set(subject.topics.map((entry) => entry.id)),
+    ),
+    name,
+    records: [],
+  };
+  subject.topics.push(topic);
+
+  if (!persistPerformanceSubjects(updatedSubjects, "Assunto cadastrado.")) {
+    return;
+  }
+
+  input.value = "";
+  document.getElementById("performanceSubject").value = subjectId;
+  document.getElementById("performanceSubjectFilter").value = subjectId;
+  renderPerformanceDashboard();
+  document.getElementById("performanceTopic").value = topic.id;
 }
 
 function savePerformanceEntry(event) {
@@ -293,11 +500,9 @@ function savePerformanceEntry(event) {
   const percentage = Number(
     document.getElementById("performancePercentage").value,
   );
-  const status = document.getElementById("performanceStatus");
 
   if (!date || !Number.isFinite(percentage) || percentage < 0 || percentage > 100) {
-    status.textContent = "Informe uma data e um percentual entre 0 e 100.";
-    status.classList.add("is-error");
+    setPerformanceStatus("Informe uma data e um percentual entre 0 e 100.", true);
     return;
   }
 
@@ -306,8 +511,10 @@ function savePerformanceEntry(event) {
   const topic = subject?.topics.find((entry) => entry.id === topicId);
 
   if (!topic) {
-    status.textContent = "Não foi possível localizar o assunto selecionado.";
-    status.classList.add("is-error");
+    setPerformanceStatus(
+      "Não foi possível localizar o assunto selecionado.",
+      true,
+    );
     return;
   }
 
@@ -320,24 +527,12 @@ function savePerformanceEntry(event) {
   }
   topic.records.sort((left, right) => left.date.localeCompare(right.date));
 
-  try {
-    localStorage.setItem(
-      PERFORMANCE_STORAGE_KEY,
-      JSON.stringify(updatedSubjects),
-    );
-  } catch (error) {
-    console.error(error);
-    status.textContent =
-      "Não foi possível salvar. Verifique o espaço disponível no navegador.";
-    status.classList.add("is-error");
+  if (!persistPerformanceSubjects(updatedSubjects, "Registro salvo.")) {
     return;
   }
 
-  performanceSubjects = updatedSubjects;
   document.getElementById("performanceSubjectFilter").value = subjectId;
   document.getElementById("performancePercentage").value = "";
-  status.textContent = "Registro salvo.";
-  status.classList.remove("is-error");
   renderPerformanceDashboard();
 }
 

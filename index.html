@@ -665,9 +665,43 @@
             <p class="performance-note">Os registros ficam salvos neste navegador. Um novo registro na mesma data e assunto atualiza o percentual daquele dia.</p>
         </div>
 
+        <details class="performance-management">
+            <summary>Adicionar matéria ou assunto</summary>
+            <div class="performance-management-grid">
+                <form class="performance-management-form" onsubmit="savePerformanceSubject(event)">
+                    <h3>Nova matéria</h3>
+                    <label for="newPerformanceSubjectName">Nome da matéria</label>
+                    <input id="newPerformanceSubjectName" type="text" maxlength="80" placeholder="Ex.: Direito Administrativo" required>
+                    <button class="btn btn-primary" type="submit">Cadastrar matéria</button>
+                </form>
+
+                <form class="performance-management-form" onsubmit="savePerformanceTopic(event)">
+                    <h3>Novo assunto</h3>
+                    <label for="performanceTopicSubject">Matéria</label>
+                    <select id="performanceTopicSubject" required></select>
+                    <label for="newPerformanceTopicName">Nome do assunto</label>
+                    <input id="newPerformanceTopicName" type="text" maxlength="100" placeholder="Ex.: Atos administrativos" required>
+                    <button class="btn btn-primary" type="submit">Cadastrar assunto</button>
+                </form>
+            </div>
+        </details>
+
         <div class="performance-filters">
             <label for="performanceSubjectFilter">Visualizar matéria</label>
             <select id="performanceSubjectFilter" aria-label="Visualizar matéria" onchange="renderPerformanceDashboard()"></select>
+        </div>
+
+        <h2 class="performance-summary-title">Último percentual por assunto</h2>
+        <div class="relevance-table-wrap performance-summary-table-wrap">
+            <table class="relevance-table performance-summary-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Assunto</th>
+                        <th scope="col">Último % atingido</th>
+                    </tr>
+                </thead>
+                <tbody id="performanceSummaryTableBody"></tbody>
+            </table>
         </div>
 
         <div id="performanceTopicCharts" class="performance-topic-grid"></div>

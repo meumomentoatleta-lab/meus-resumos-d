@@ -30,4 +30,4 @@ Os dados preenchidos atualmente são exemplos, entre 15% e 40%. No painel **Rele
 
 ## Desempenho por assunto
 
-O painel **Desempenho** mostra a evolução semanal dos percentuais de acerto por matéria e assunto. Os registros iniciais estão em `data/study-performance.json`; novos resultados são salvos no armazenamento local do navegador e não são sincronizados entre dispositivos. Se um registro for lançado para a mesma data e assunto, ele substitui o percentual existente daquele dia.
+O painel **Desempenho** mostra a evolução semanal dos percentuais de acerto por matéria e assunto. Os registros iniciais estão em `data/study-performance.json`; novos resultados e matérias/assuntos cadastrados pelo painel são salvos no armazenamento local do navegador e não são sincronizados entre dispositivos. Os cadastros locais são combinados com os dados iniciais ao abrir a página. Se um registro for lançado para a mesma data e assunto, ele substitui o percentual existente daquele dia.

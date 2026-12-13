@@ -29,6 +29,18 @@
         { "id": "media-geometrica", "name": "Média Geométrica", "records": [{ "date": "2026-12-13", "percentage": 15 }] },
         { "id": "moda-mediana", "name": "Moda, Mediana", "records": [{ "date": "2026-12-13", "percentage": 80 }] }
       ]
+    } , {
+      "id": "direito-tributario",
+      "name": "Direito Tributário",
+      "topics": [
+        { "id": "conc", "name": "Conceitos e Classificação", "records": [{ "date": "2026-12-13", "percentage": 82 }] },
+         { "id": "principios", "name": "Princípios", "records": [{ "date": "2026-12-13", "percentage": 82 }] },
+          { "id": "imunidades", "name": "Imunidades", "records": [{ "date": "2026-12-13", "percentage": 55 }] }
+        
+      ]
     }
   ]
 }
+
+  
+  

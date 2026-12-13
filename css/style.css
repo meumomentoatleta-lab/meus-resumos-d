@@ -774,7 +774,8 @@ body {
 
 }
 
-.performance-form label {
+.performance-form label,
+.performance-management-form label {
 
     display: grid;
 
@@ -788,6 +789,8 @@ body {
 
 .performance-form input,
 .performance-form select,
+.performance-management-form input,
+.performance-management-form select,
 .performance-filters select {
 
     width: 100%;
@@ -805,6 +808,82 @@ body {
     color: var(--text);
 
     font: inherit;
+
+}
+
+.performance-management {
+
+    margin-bottom: 24px;
+
+    padding: 18px 22px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+}
+
+.performance-management summary {
+
+    color: var(--primary);
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+}
+
+.performance-management-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-top: 16px;
+
+}
+
+.performance-management-form {
+
+    display: grid;
+
+    align-content: start;
+
+    gap: 10px;
+
+    padding: 16px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+}
+
+.performance-management-form h3 {
+
+    margin-bottom: 4px;
+
+    font-size: 15px;
+
+}
+
+.performance-management-form label {
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+}
+
+.performance-management-form .btn {
+
+    justify-self: start;
+
+    margin-top: 4px;
 
 }
 
@@ -865,6 +944,27 @@ body {
     color: var(--text-secondary);
 
     font-size: 14px;
+
+}
+
+.performance-summary-title {
+
+    margin-bottom: 12px;
+
+    font-size: 18px;
+
+}
+
+.performance-summary-table-wrap {
+
+    margin-bottom: 28px;
+
+}
+
+.performance-summary-table th:last-child,
+.performance-summary-table td:last-child {
+
+    width: 200px;
 
 }
 
@@ -973,6 +1073,14 @@ body {
     stroke: var(--primary);
 
     stroke-width: 3;
+
+}
+
+.performance-point-below-target {
+
+    fill: var(--danger);
+
+    stroke: var(--danger);
 
 }
 
@@ -2089,6 +2197,12 @@ body.dark .tag {
     .performance-form {
 
         grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .performance-management-grid {
+
+        grid-template-columns: 1fr;
 
     }
 
