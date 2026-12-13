@@ -16,6 +16,331 @@ let topicRelevance = {};
 
 let contestEntries = [];
 
+const PERFORMANCE_STORAGE_KEY = "meus_estudos_topic_performance";
+let performanceSubjects = [];
+
+async function loadPerformanceData() {
+  const response = await fetch("data/study-performance.json");
+
+  if (!response.ok) {
+    throw new Error("Não foi possível carregar data/study-performance.json.");
+  }
+
+  const data = await response.json();
+
+  if (!Array.isArray(data.subjects)) {
+    throw new Error("Os dados de desempenho precisam conter uma lista de matérias.");
+  }
+
+  performanceSubjects = data.subjects;
+
+  try {
+    const saved = localStorage.getItem(PERFORMANCE_STORAGE_KEY);
+
+    if (saved) {
+      const storedSubjects = JSON.parse(saved);
+
+      if (!Array.isArray(storedSubjects)) {
+        throw new Error("Os registros de desempenho salvos estão inválidos.");
+      }
+
+      performanceSubjects = storedSubjects;
+    }
+  } catch (error) {
+    console.error(error);
+    const status = document.getElementById("performanceStatus");
+    if (status) {
+      status.textContent =
+        "Não foi possível ler os registros locais. Os dados iniciais continuam disponíveis.";
+      status.classList.add("is-error");
+    }
+  }
+}
+
+function createSvgElement(name, attributes = {}, text = "") {
+  const element = document.createElementNS("http://www.w3.org/2000/svg", name);
+
+  Object.entries(attributes).forEach(([key, value]) => {
+    element.setAttribute(key, value);
+  });
+
+  if (text) {
+    element.textContent = text;
+  }
+
+  return element;
+}
+
+function createPerformanceChart(topic) {
+  const card = document.createElement("article");
+  card.className = "performance-topic-card";
+
+  const header = document.createElement("header");
+  const title = document.createElement("h3");
+  title.textContent = topic.name;
+  header.appendChild(title);
+
+  const records = [...topic.records].sort((left, right) =>
+    left.date.localeCompare(right.date),
+  );
+  const latest = records[records.length - 1];
+  const latestValue = document.createElement("span");
+  latestValue.className = "performance-latest";
+  latestValue.textContent = latest
+    ? `Último: ${formatPercentage(latest.percentage)}`
+    : "Sem registros";
+  header.appendChild(latestValue);
+  card.appendChild(header);
+
+  if (records.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "performance-chart-empty";
+    empty.textContent = "Adicione um registro para começar o gráfico.";
+    card.appendChild(empty);
+    return card;
+  }
+
+  const width = 500;
+  const height = 230;
+  const plot = { left: 48, right: 486, top: 18, bottom: 177 };
+  const chart = createSvgElement("svg", {
+    viewBox: `0 0 ${width} ${height}`,
+    role: "img",
+    "aria-label": `Percentual de acertos em ${topic.name} ao longo do tempo`,
+    class: "performance-chart",
+  });
+  const firstTime = new Date(`${records[0].date}T00:00:00`).getTime();
+  const lastTime = new Date(`${records[records.length - 1].date}T00:00:00`).getTime();
+  const dateRange = lastTime - firstTime;
+  const points = records.map((record, index) => ({
+    x:
+      records.length === 1 || dateRange === 0
+        ? (plot.left + plot.right) / 2
+        : plot.left +
+          ((new Date(`${record.date}T00:00:00`).getTime() - firstTime) /
+            dateRange) *
+            (plot.right - plot.left),
+    y: plot.bottom - (record.percentage / 100) * (plot.bottom - plot.top),
+    record,
+  }));
+
+  [0, 25, 50, 75, 100].forEach((value) => {
+    const y = plot.bottom - (value / 100) * (plot.bottom - plot.top);
+    chart.appendChild(
+      createSvgElement("line", {
+        x1: plot.left,
+        x2: plot.right,
+        y1: y,
+        y2: y,
+        class: "performance-gridline",
+      }),
+    );
+    chart.appendChild(
+      createSvgElement(
+        "text",
+        { x: plot.left - 8, y: y + 4, "text-anchor": "end", class: "performance-axis-label" },
+        `${value}%`,
+      ),
+    );
+  });
+
+  chart.appendChild(
+    createSvgElement("line", {
+      x1: plot.left,
+      x2: plot.left,
+      y1: plot.top,
+      y2: plot.bottom,
+      class: "performance-axis",
+    }),
+  );
+  chart.appendChild(
+    createSvgElement("line", {
+      x1: plot.left,
+      x2: plot.right,
+      y1: plot.bottom,
+      y2: plot.bottom,
+      class: "performance-axis",
+    }),
+  );
+
+  if (points.length > 1) {
+    const path = points
+      .map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`)
+      .join(" ");
+    chart.appendChild(
+      createSvgElement("path", { d: path, class: "performance-line" }),
+    );
+  }
+
+  points.forEach(({ x, y, record }) => {
+    const point = createSvgElement("circle", {
+      cx: x,
+      cy: y,
+      r: 5,
+      class: "performance-point",
+    });
+    point.appendChild(
+      createSvgElement(
+        "title",
+        {},
+        `${new Intl.DateTimeFormat("pt-BR").format(
+          new Date(`${record.date}T00:00:00`),
+        )}: ${formatPercentage(record.percentage)}`,
+      ),
+    );
+    chart.appendChild(point);
+  });
+
+  const firstLabel = new Intl.DateTimeFormat("pt-BR").format(
+    new Date(`${records[0].date}T00:00:00`),
+  );
+  const lastLabel = new Intl.DateTimeFormat("pt-BR").format(
+    new Date(`${records[records.length - 1].date}T00:00:00`),
+  );
+  chart.appendChild(
+    createSvgElement(
+      "text",
+      { x: plot.left, y: 207, class: "performance-axis-label" },
+      firstLabel,
+    ),
+  );
+  if (records.length > 1) {
+    chart.appendChild(
+      createSvgElement(
+        "text",
+        {
+          x: plot.right,
+          y: 207,
+          "text-anchor": "end",
+          class: "performance-axis-label",
+        },
+        lastLabel,
+      ),
+    );
+  }
+
+  card.appendChild(chart);
+  return card;
+}
+
+function renderPerformanceDashboard() {
+  const subjectSelect = document.getElementById("performanceSubject");
+  const subjectFilter = document.getElementById("performanceSubjectFilter");
+  const topicSelect = document.getElementById("performanceTopic");
+  const chartContainer = document.getElementById("performanceTopicCharts");
+  const emptyState = document.getElementById("performanceEmptyState");
+
+  if (
+    !subjectSelect ||
+    !subjectFilter ||
+    !topicSelect ||
+    !chartContainer ||
+    !emptyState
+  ) {
+    return;
+  }
+
+  [subjectSelect, subjectFilter].forEach((select) => {
+    const previousValue = select.value;
+    select.replaceChildren();
+
+    performanceSubjects.forEach((subject) => {
+      const option = document.createElement("option");
+      option.value = subject.id;
+      option.textContent = subject.name;
+      select.appendChild(option);
+    });
+
+    if (performanceSubjects.some((subject) => subject.id === previousValue)) {
+      select.value = previousValue;
+    } else if (performanceSubjects.some((subject) => subject.id === "cienciaDados")) {
+      select.value = "cienciaDados";
+    }
+  });
+
+  const entrySubject = performanceSubjects.find(
+    (subject) => subject.id === subjectSelect.value,
+  );
+  const availableTopics = entrySubject?.topics || [];
+  const previousTopic = topicSelect.value;
+  topicSelect.replaceChildren();
+  availableTopics.forEach((topic) => {
+    const option = document.createElement("option");
+    option.value = topic.id;
+    option.textContent = topic.name;
+    topicSelect.appendChild(option);
+  });
+  if (availableTopics.some((topic) => topic.id === previousTopic)) {
+    topicSelect.value = previousTopic;
+  }
+
+  const visibleSubject = performanceSubjects.find(
+    (subject) => subject.id === subjectFilter.value,
+  );
+  const topics = visibleSubject?.topics || [];
+  chartContainer.replaceChildren(
+    ...topics.map((topic) => createPerformanceChart(topic)),
+  );
+  emptyState.hidden = topics.length > 0;
+}
+
+function savePerformanceEntry(event) {
+  event.preventDefault();
+
+  const subjectId = document.getElementById("performanceSubject").value;
+  const topicId = document.getElementById("performanceTopic").value;
+  const date = document.getElementById("performanceDate").value;
+  const percentage = Number(
+    document.getElementById("performancePercentage").value,
+  );
+  const status = document.getElementById("performanceStatus");
+
+  if (!date || !Number.isFinite(percentage) || percentage < 0 || percentage > 100) {
+    status.textContent = "Informe uma data e um percentual entre 0 e 100.";
+    status.classList.add("is-error");
+    return;
+  }
+
+  const updatedSubjects = JSON.parse(JSON.stringify(performanceSubjects));
+  const subject = updatedSubjects.find((entry) => entry.id === subjectId);
+  const topic = subject?.topics.find((entry) => entry.id === topicId);
+
+  if (!topic) {
+    status.textContent = "Não foi possível localizar o assunto selecionado.";
+    status.classList.add("is-error");
+    return;
+  }
+
+  const existingRecord = topic.records.find((record) => record.date === date);
+
+  if (existingRecord) {
+    existingRecord.percentage = percentage;
+  } else {
+    topic.records.push({ date, percentage });
+  }
+  topic.records.sort((left, right) => left.date.localeCompare(right.date));
+
+  try {
+    localStorage.setItem(
+      PERFORMANCE_STORAGE_KEY,
+      JSON.stringify(updatedSubjects),
+    );
+  } catch (error) {
+    console.error(error);
+    status.textContent =
+      "Não foi possível salvar. Verifique o espaço disponível no navegador.";
+    status.classList.add("is-error");
+    return;
+  }
+
+  performanceSubjects = updatedSubjects;
+  document.getElementById("performanceSubjectFilter").value = subjectId;
+  document.getElementById("performancePercentage").value = "";
+  status.textContent = "Registro salvo.";
+  status.classList.remove("is-error");
+  renderPerformanceDashboard();
+}
+
 async function loadConcursos() {
   const response = await fetch("data/concursos/concursos.json");
 
@@ -559,6 +884,10 @@ function showPage(pageId) {
 
   if (pageId === "relevance") {
     renderRelevanceDashboard();
+  }
+
+  if (pageId === "performance") {
+    renderPerformanceDashboard();
   }
 
   if (pageId === "concursos") {
@@ -1465,6 +1794,15 @@ document.addEventListener("DOMContentLoaded", async function () {
   }
 
   try {
+    await loadPerformanceData();
+  } catch (error) {
+    console.error(error);
+    const status = document.getElementById("performanceStatus");
+    status.textContent = "Não foi possível carregar os dados de desempenho.";
+    status.classList.add("is-error");
+  }
+
+  try {
     await loadConcursos();
   } catch (error) {
     console.error(error);
@@ -1472,8 +1810,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   populateSubjects();
   populateSummarySubjects();
+  document.getElementById("performanceDate").value = getLocalDateKey();
 
   updateDashboard();
+  renderPerformanceDashboard();
 
   renderMindmaps();
   renderRelevanceDashboard();

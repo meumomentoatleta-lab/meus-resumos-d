@@ -1,0 +1,34 @@
+{
+  "subjects": [
+    {
+      "id": "cienciaDados",
+      "name": "Ciência de Dados",
+      "topics": [
+        { "id": "sgbd", "name": "SGBD", "records": [{ "date": "2026-12-13", "percentage": 71 }] },
+        { "id": "modelo-relacional", "name": "Modelo Relacional", "records": [{ "date": "2026-12-13", "percentage": 68 }] },
+        { "id": "sql", "name": "SQL", "records": [{ "date": "2026-12-13", "percentage": 73 }] },
+        { "id": "formas-normais", "name": "Formas normais", "records": [{ "date": "2026-12-13", "percentage": 63 }] },
+        { "id": "gestao-dados", "name": "Gestão de dados (estrut...)", "records": [{ "date": "2026-12-13", "percentage": 80 }] },
+        { "id": "etl-elt", "name": "ETL/ELT", "records": [{ "date": "2026-12-13", "percentage": 95 }] },
+        { "id": "olap-oltp", "name": "OLAP e OLTP", "records": [{ "date": "2026-12-13", "percentage": 98 }] }
+      ]
+    },
+    {
+      "id": "reforma",
+      "name": "Reforma Tributária (LC 227/2026 + LC 132 e 214)",
+      "topics": [
+        { "id": "lc132", "name": "LC 132", "records": [{ "date": "2026-12-13", "percentage": 50 }] }
+      ]
+    },
+    {
+      "id": "estatistica",
+      "name": "Estatística",
+      "topics": [
+        { "id": "media-aritmetica", "name": "Média aritmética", "records": [{ "date": "2026-12-13", "percentage": 70 }] },
+        { "id": "media-ponderada", "name": "Média Ponderada", "records": [{ "date": "2026-12-13", "percentage": 50 }] },
+        { "id": "media-geometrica", "name": "Média Geométrica", "records": [{ "date": "2026-12-13", "percentage": 15 }] },
+        { "id": "moda-mediana", "name": "Moda, Mediana", "records": [{ "date": "2026-12-13", "percentage": 80 }] }
+      ]
+    }
+  ]
+}

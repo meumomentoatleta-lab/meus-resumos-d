@@ -23,6 +23,7 @@
         <button onclick="showPage('flashcards')">🃏 Flashcards</button>
         <button onclick="showPage('summaries')">📖 Resumos</button>
         <button onclick="showPage('relevance')">📊 Relevância</button>
+        <button onclick="showPage('performance')">📈 Desempenho</button>
     </nav>
 
     <div class="top-actions">
@@ -630,6 +631,50 @@
 
     </section>
 
+    <section id="performance" class="page">
+
+        <div class="page-header">
+            <div>
+                <h1>📈 Desempenho por assunto</h1>
+                <p>Acompanhe semanalmente seu percentual de acertos em cada matéria.</p>
+            </div>
+        </div>
+
+        <div class="performance-entry">
+            <h2>Registrar resultado</h2>
+            <form id="performanceForm" class="performance-form" onsubmit="savePerformanceEntry(event)">
+                <label>
+                    Matéria
+                    <select id="performanceSubject" aria-label="Matéria" onchange="renderPerformanceDashboard()"></select>
+                </label>
+                <label>
+                    Assunto
+                    <select id="performanceTopic" aria-label="Assunto"></select>
+                </label>
+                <label>
+                    Data
+                    <input id="performanceDate" type="date" required>
+                </label>
+                <label>
+                    Acertos (%)
+                    <input id="performancePercentage" type="number" min="0" max="100" step="0.01" placeholder="Ex.: 75" required>
+                </label>
+                <button class="btn btn-primary" type="submit">Salvar registro</button>
+            </form>
+            <p id="performanceStatus" class="performance-status" role="status" aria-live="polite"></p>
+            <p class="performance-note">Os registros ficam salvos neste navegador. Um novo registro na mesma data e assunto atualiza o percentual daquele dia.</p>
+        </div>
+
+        <div class="performance-filters">
+            <label for="performanceSubjectFilter">Visualizar matéria</label>
+            <select id="performanceSubjectFilter" aria-label="Visualizar matéria" onchange="renderPerformanceDashboard()"></select>
+        </div>
+
+        <div id="performanceTopicCharts" class="performance-topic-grid"></div>
+        <p id="performanceEmptyState" class="empty-state" hidden>Nenhum assunto cadastrado para esta matéria.</p>
+
+    </section>
+
 
     <section id="concursos" class="page">
 
@@ -758,7 +803,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-<script src="js/app.js?v=9"></script>
+<script src="js/app.js?v=10"></script>
 
 </body>
 </html>

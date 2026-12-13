@@ -27,3 +27,7 @@ Os percentuais são cadastrados em `data/relevancia.json`, por matéria, assunto
 ```
 
 Os dados preenchidos atualmente são exemplos, entre 15% e 40%. No painel **Relevância**, filtre por banca e ordene os percentuais em ordem crescente ou decrescente. Registros antigos sem banca ficam guardados em `relevanciaAnterior` e não entram nos percentuais.
+
+## Desempenho por assunto
+
+O painel **Desempenho** mostra a evolução semanal dos percentuais de acerto por matéria e assunto. Os registros iniciais estão em `data/study-performance.json`; novos resultados são salvos no armazenamento local do navegador e não são sincronizados entre dispositivos. Se um registro for lançado para a mesma data e assunto, ele substitui o percentual existente daquele dia.
